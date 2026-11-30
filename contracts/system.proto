@@ -1,0 +1,59 @@
+syntax = "proto3";
+
+package distribuidos.taller2;
+
+service CoordinatorService {
+  rpc ReportMetrics (MetricsRequest) returns (MetricsResponse);
+  rpc RequestAllocation (AllocationRequest) returns (AllocationResponse);
+}
+
+service AgentService {
+  rpc ReserveResource (ResourceActionRequest) returns (ResourceActionResponse);
+  rpc ReleaseResource (ResourceActionRequest) returns (ResourceActionResponse);
+  rpc ConfirmAllocation (ResourceActionRequest) returns (ResourceActionResponse);
+}
+
+message MetricsRequest {
+  int32 node_id = 1;
+  string hostname = 2;
+  double cpu_usage = 3;
+  double memory_available_mb = 4;
+  int64 lamport_ts = 5;
+}
+
+message MetricsResponse {
+  bool acknowledged = 1;
+  int64 coordinator_lamport_ts = 2;
+  string assigned_task_id = 3;
+  string message = 4;
+}
+
+message AllocationRequest {
+  string resource_id = 1;
+  int32 origin_node_id = 2;
+  string origin_agent_address = 3;
+  int32 requested_units = 4;
+  int64 lamport_ts = 5;
+  bool simulate_db_failure = 6;
+}
+
+message AllocationResponse {
+  string saga_id = 1;
+  string status = 2;
+  string message = 3;
+  int64 coordinator_lamport_ts = 4;
+}
+
+message ResourceActionRequest {
+  string saga_id = 1;
+  string resource_id = 2;
+  int32 units = 3;
+  int64 lamport_ts = 4;
+}
+
+message ResourceActionResponse {
+  bool success = 1;
+  string status = 2;
+  string message = 3;
+  int64 agent_lamport_ts = 4;
+}

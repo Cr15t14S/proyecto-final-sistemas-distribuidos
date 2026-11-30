@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DistributedSystemEvent",
+  "description": "Esquema estándar de eventos asíncronos para las colas metrics, allocations y failover en RabbitMQ.",
+  "type": "object",
+  "required": [
+    "event_id",
+    "event_type",
+    "queue",
+    "node_id",
+    "lamport_ts",
+    "timestamp_utc",
+    "payload"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Identificador único UUID v4 usado por el consumidor para garantizar idempotencia y descartar duplicados."
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "METRIC_REPORT",
+        "ALLOCATION_STARTED",
+        "ALLOCATION_COMPLETED",
+        "ALLOCATION_COMPENSATED",
+        "NODE_FAILOVER"
+      ]
+    },
+    "queue": {
+      "type": "string",
+      "enum": ["metrics", "allocations", "failover"]
+    },
+    "node_id": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Identificador numérico fijo del nodo emisor para desempate en orden causal de Lamport."
+    },
+    "lamport_ts": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Valor lógico del reloj de Lamport al momento de emitir el evento."
+    },
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "description": "Datos específicos del evento (métricas de CPU/RAM, identificador de Saga, estado o detalle de fallo)."
+    }
+  }
+}

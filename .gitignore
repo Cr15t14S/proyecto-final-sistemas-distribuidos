@@ -1,0 +1,18 @@
+﻿# Claves privadas y secretos
+*.pem
+*.key
+.ssh/
+id_rsa*
+id_ed25519*
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.vscode/

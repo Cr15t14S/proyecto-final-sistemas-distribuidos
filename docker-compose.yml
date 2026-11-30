@@ -1,0 +1,61 @@
+services:
+  broker:
+    build:
+      context: ./broker
+      dockerfile: Dockerfile
+    container_name: pf-broker
+    restart: unless-stopped
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER en .env}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:?Falta RABBITMQ_PASS en .env}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  coordinator:
+    build:
+      context: .
+      dockerfile: coordinator/Dockerfile
+    container_name: pf-coordinator
+    restart: unless-stopped
+    environment:
+      NODE_ID: ${NODE_ID:-1}
+      COORDINATOR_PORT: 50051
+      BROKER_HOST: ${BROKER_HOST:-100.97.229.3}
+      BROKER_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER en .env}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:?Falta RABBITMQ_PASS en .env}
+      ORDER_WINDOW_SECONDS: ${ORDER_WINDOW_SECONDS:-2.0}
+    ports:
+      - "50051:50051"
+
+  agent:
+    build:
+      context: .
+      dockerfile: agent/Dockerfile
+    container_name: pf-agent
+    restart: unless-stopped
+    environment:
+      NODE_ID: ${NODE_ID:-2}
+      AGENT_HOSTNAME: ${AGENT_HOSTNAME:-agente}
+      AGENT_PORT: 50052
+      COORDINATOR_HOST: ${COORDINATOR_HOST:-100.124.175.89}
+      COORDINATOR_PORT: 50051
+      BROKER_HOST: ${BROKER_HOST:-100.97.229.3}
+      BROKER_PORT: 5672
+      RABBITMQ_USER: ${RABBITMQ_USER:?Falta RABBITMQ_USER en .env}
+      RABBITMQ_PASS: ${RABBITMQ_PASS:?Falta RABBITMQ_PASS en .env}
+      REPORT_INTERVAL: ${REPORT_INTERVAL:-5}
+      GRPC_TIMEOUT: ${GRPC_TIMEOUT:-3}
+    ports:
+      - "50052:50052"
+
+volumes:
+  rabbitmq_data:
