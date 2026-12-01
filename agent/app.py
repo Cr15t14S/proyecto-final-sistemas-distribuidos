@@ -17,14 +17,21 @@ import system_pb2_grpc
 
 NODE_ID = int(os.getenv("NODE_ID", "2"))
 AGENT_PORT = int(os.getenv("AGENT_PORT", "50052"))
-COORDINATOR_HOST = os.getenv("COORDINATOR_HOST", "100.124.175.89")
-COORDINATOR_PORT = int(os.getenv("COORDINATOR_PORT", "50051"))
+COORDINATOR_CANDIDATES = [
+    addr.strip()
+    for addr in os.getenv(
+        "COORDINATOR_CANDIDATES",
+        f"{os.getenv('COORDINATOR_HOST', '100.124.175.89')}:{os.getenv('COORDINATOR_PORT', '50051')}",
+    ).split(",")
+    if addr.strip()
+]
 BROKER_HOST = os.getenv("BROKER_HOST", "100.97.229.3")
 BROKER_PORT = int(os.getenv("BROKER_PORT", "5672"))
-RABBITMQ_USER = os.getenv("RABBITMQ_USER", "admin")
-RABBITMQ_PASS = os.getenv("RABBITMQ_PASS", "admin123")
+RABBITMQ_USER = os.environ["RABBITMQ_USER"]
+RABBITMQ_PASS = os.environ["RABBITMQ_PASS"]
 REPORT_INTERVAL = float(os.getenv("REPORT_INTERVAL", "5.0"))
 GRPC_TIMEOUT = float(os.getenv("GRPC_TIMEOUT", "3.0"))
+CACHE_FILE = os.getenv("AGENT_CACHE_FILE", "/tmp/agent_cache.json")
 
 
 class LamportClock:
@@ -43,10 +50,50 @@ class LamportClock:
             return self._time
 
 
+class LocalCache:
+    """Caché local de métricas, reservas e inventario para operar ante particiones."""
+
+    def __init__(self, cache_path: str, maxlen: int = 20):
+        self._lock = threading.Lock()
+        self._path = cache_path
+        self.metrics_history = collections.deque(maxlen=maxlen)
+        self.last_synced_leader = COORDINATOR_CANDIDATES[0]
+        self.pending_sync_count = 0
+
+    def record_metric(self, entry: dict, synced: bool, leader_addr: str):
+        with self._lock:
+            entry_copy = dict(entry)
+            entry_copy["synced_grpc"] = synced
+            self.metrics_history.append(entry_copy)
+            if synced:
+                self.last_synced_leader = leader_addr
+                self.pending_sync_count = 0
+            else:
+                self.pending_sync_count += 1
+            self._persist()
+
+    def _persist(self):
+        try:
+            snapshot = {
+                "node_id": NODE_ID,
+                "updated_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                "last_synced_leader": self.last_synced_leader,
+                "pending_sync_count": self.pending_sync_count,
+                "available_units": available_units,
+                "reservations": reservations,
+                "recent_metrics": list(self.metrics_history)[-5:],
+            }
+            with open(self._path, "w", encoding="utf-8") as f:
+                json.dump(snapshot, f, indent=2)
+        except Exception:
+            pass
+
+
 clock = LamportClock()
 resource_lock = threading.Lock()
 available_units = 100
 reservations = {}
+local_cache = LocalCache(CACHE_FILE)
 
 
 class AgentServicer(system_pb2_grpc.AgentServiceServicer):
@@ -182,35 +229,68 @@ class ReliablePublisher:
                 break
 
 
-def report_metrics_with_backoff(stub, hostname: str, cpu: float, mem_mb: float, lamport_ts: int):
-    backoff = 1
-    max_attempts = 4
-    for attempt in range(1, max_attempts + 1):
-        try:
-            req = system_pb2.MetricsRequest(
-                node_id=NODE_ID,
-                hostname=hostname,
-                cpu_usage=cpu,
-                memory_available_mb=mem_mb,
-                lamport_ts=lamport_ts,
-            )
-            resp = stub.ReportMetrics(req, timeout=GRPC_TIMEOUT)
-            new_ts = clock.update(resp.coordinator_lamport_ts)
-            print(
-                f"[gRPC-OK] Métricas confirmadas por Coordinador | "
-                f"L_enviado={lamport_ts} -> L_local={new_ts} | msg='{resp.message}'"
-            )
-            return True
-        except grpc.RpcError as err:
-            print(
-                f"[gRPC-REINTENTO] Intento {attempt}/{max_attempts} falló ({err.code().name}). "
-                f"Espera exponencial: {backoff}s..."
-            )
-            if attempt < max_attempts:
-                time.sleep(backoff)
-                backoff = min(backoff * 2, 16)
-    print("[gRPC-FALLO] Coordinador no respondió tras los reintentos configurados.")
-    return False
+class CoordinatorRouter:
+    """Gestiona fail-over automático entre coordinadores candidatos y backoff exponencial."""
+
+    def __init__(self, candidates: list[str]):
+        self.candidates = list(candidates)
+        self.active_idx = 0
+
+    @property
+    def current_addr(self) -> str:
+        return self.candidates[self.active_idx]
+
+    def set_leader(self, addr: str):
+        if addr in self.candidates:
+            self.active_idx = self.candidates.index(addr)
+        else:
+            self.candidates.insert(0, addr)
+            self.active_idx = 0
+
+    def report_metrics(self, hostname: str, cpu: float, mem_mb: float, bw_mbps: float, lamport_ts: int) -> bool:
+        backoff = 1
+        max_attempts = 4
+        for attempt in range(1, max_attempts + 1):
+            addr = self.current_addr
+            try:
+                with grpc.insecure_channel(addr) as channel:
+                    stub = system_pb2_grpc.CoordinatorServiceStub(channel)
+                    req = system_pb2.MetricsRequest(
+                        node_id=NODE_ID,
+                        hostname=hostname,
+                        cpu_usage=cpu,
+                        memory_available_mb=mem_mb,
+                        lamport_ts=lamport_ts,
+                        bandwidth_mbps=bw_mbps,
+                    )
+                    resp = stub.ReportMetrics(req, timeout=GRPC_TIMEOUT)
+                    new_ts = clock.update(resp.coordinator_lamport_ts)
+
+                    if not resp.acknowledged and resp.leader_address:
+                        print(f"[gRPC-REDIRECT] {addr} es respaldo -> cambiando líder a {resp.leader_address}")
+                        self.set_leader(resp.leader_address)
+                        continue
+
+                    print(
+                        f"[gRPC-OK] Métricas confirmadas por {addr} | "
+                        f"CPU={cpu:.1f}% RAM={mem_mb:.1f}MB BW={bw_mbps:.4f}Mbps | "
+                        f"L_enviado={lamport_ts} -> L_local={new_ts}"
+                    )
+                    return True
+            except grpc.RpcError as err:
+                print(
+                    f"[gRPC-REINTENTO] Intento {attempt}/{max_attempts} hacia {addr} falló ({err.code().name}). "
+                    f"Espera exponencial: {backoff}s..."
+                )
+                if len(self.candidates) > 1:
+                    self.active_idx = (self.active_idx + 1) % len(self.candidates)
+                    print(f"[gRPC-FAILOVER] Probando siguiente candidato coordinador: {self.current_addr}")
+                if attempt < max_attempts:
+                    time.sleep(backoff)
+                    backoff = min(backoff * 2, 16)
+
+        print("[gRPC-FALLO] Ningún coordinador respondió; métrica retenida en caché local.")
+        return False
 
 
 def main():
@@ -220,19 +300,45 @@ def main():
     system_pb2_grpc.add_AgentServiceServicer_to_server(AgentServicer(), grpc_server)
     grpc_server.add_insecure_port(f"[::]:{AGENT_PORT}")
     grpc_server.start()
-    print(f"[AGENTE] Nodo {NODE_ID} ({hostname}) escuchando AgentService en puerto {AGENT_PORT}")
+    print(
+        f"[AGENTE] Nodo {NODE_ID} ({hostname}) escuchando AgentService en puerto {AGENT_PORT} | "
+        f"Candidatos coordinador: {COORDINATOR_CANDIDATES}"
+    )
 
-    channel = grpc.insecure_channel(f"{COORDINATOR_HOST}:{COORDINATOR_PORT}")
-    stub = system_pb2_grpc.CoordinatorServiceStub(channel)
+    router = CoordinatorRouter(COORDINATOR_CANDIDATES)
     publisher = ReliablePublisher()
+
+    prev_net = psutil.net_io_counters()
+    prev_net_time = time.time()
 
     try:
         while True:
             cpu = psutil.cpu_percent(interval=0.5)
             mem_mb = psutil.virtual_memory().available / (1024 * 1024)
 
+            now_net = psutil.net_io_counters()
+            now_time = time.time()
+            elapsed = max(now_time - prev_net_time, 0.1)
+            delta_bytes = (now_net.bytes_sent - prev_net.bytes_sent) + (now_net.bytes_recv - prev_net.bytes_recv)
+            bw_mbps = round((delta_bytes * 8) / (elapsed * 1_000_000), 4)
+            prev_net, prev_net_time = now_net, now_time
+
             ts_grpc = clock.tick()
-            report_metrics_with_backoff(stub, hostname, cpu, mem_mb, ts_grpc)
+            synced = router.report_metrics(hostname, cpu, mem_mb, bw_mbps, ts_grpc)
+
+            metric_payload = {
+                "hostname": hostname,
+                "cpu_usage": round(cpu, 2),
+                "memory_available_mb": round(mem_mb, 2),
+                "bandwidth_mbps": bw_mbps,
+                "available_units": available_units,
+            }
+            local_cache.record_metric(metric_payload, synced=synced, leader_addr=router.current_addr)
+            if not synced:
+                print(
+                    f"[CACHE-LOCAL] Snapshot guardado en {CACHE_FILE} | "
+                    f"sin_sincronizar={local_cache.pending_sync_count} | disponibles={available_units}"
+                )
 
             ts_broker = clock.tick()
             event = {
@@ -242,11 +348,7 @@ def main():
                 "node_id": NODE_ID,
                 "lamport_ts": ts_broker,
                 "timestamp_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-                "payload": {
-                    "hostname": hostname,
-                    "cpu_usage": round(cpu, 2),
-                    "memory_available_mb": round(mem_mb, 2),
-                },
+                "payload": metric_payload,
             }
             publisher.publish_event("metrics", event)
 

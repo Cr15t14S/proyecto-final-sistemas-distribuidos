@@ -1,10 +1,14 @@
 syntax = "proto3";
 
-package distribuidos.taller2;
+package distribuidos.edge;
 
 service CoordinatorService {
   rpc ReportMetrics (MetricsRequest) returns (MetricsResponse);
   rpc RequestAllocation (AllocationRequest) returns (AllocationResponse);
+  rpc Heartbeat (HeartbeatRequest) returns (HeartbeatResponse);
+  rpc Election (ElectionRequest) returns (ElectionResponse);
+  rpc Victory (VictoryRequest) returns (VictoryResponse);
+  rpc GetLeader (LeaderQueryRequest) returns (LeaderQueryResponse);
 }
 
 service AgentService {
@@ -19,6 +23,7 @@ message MetricsRequest {
   double cpu_usage = 3;
   double memory_available_mb = 4;
   int64 lamport_ts = 5;
+  double bandwidth_mbps = 6;
 }
 
 message MetricsResponse {
@@ -26,6 +31,7 @@ message MetricsResponse {
   int64 coordinator_lamport_ts = 2;
   string assigned_task_id = 3;
   string message = 4;
+  string leader_address = 5;
 }
 
 message AllocationRequest {
@@ -42,6 +48,7 @@ message AllocationResponse {
   string status = 2;
   string message = 3;
   int64 coordinator_lamport_ts = 4;
+  string leader_address = 5;
 }
 
 message ResourceActionRequest {
@@ -56,4 +63,50 @@ message ResourceActionResponse {
   string status = 2;
   string message = 3;
   int64 agent_lamport_ts = 4;
+}
+
+message HeartbeatRequest {
+  int32 leader_id = 1;
+  string leader_address = 2;
+  int64 lamport_ts = 3;
+}
+
+message HeartbeatResponse {
+  bool alive = 1;
+  int32 node_id = 2;
+  int64 lamport_ts = 3;
+}
+
+message ElectionRequest {
+  int32 candidate_id = 1;
+  string candidate_address = 2;
+  int64 lamport_ts = 3;
+}
+
+message ElectionResponse {
+  bool ok = 1;
+  int32 responder_id = 2;
+  int64 lamport_ts = 3;
+}
+
+message VictoryRequest {
+  int32 leader_id = 1;
+  string leader_address = 2;
+  int64 lamport_ts = 3;
+}
+
+message VictoryResponse {
+  bool acknowledged = 1;
+  int64 lamport_ts = 2;
+}
+
+message LeaderQueryRequest {
+  int64 lamport_ts = 1;
+}
+
+message LeaderQueryResponse {
+  int32 leader_id = 1;
+  string leader_address = 2;
+  bool is_leader = 3;
+  int64 lamport_ts = 4;
 }

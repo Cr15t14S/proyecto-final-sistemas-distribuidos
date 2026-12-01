@@ -25,7 +25,8 @@
         "ALLOCATION_STARTED",
         "ALLOCATION_COMPLETED",
         "ALLOCATION_COMPENSATED",
-        "NODE_FAILOVER"
+        "NODE_FAILOVER",
+        "COORDINATOR_ELECTED"
       ]
     },
     "queue": {
@@ -48,7 +49,7 @@
     },
     "payload": {
       "type": "object",
-      "description": "Datos específicos del evento (métricas de CPU/RAM, identificador de Saga, estado o detalle de fallo)."
+      "description": "Datos específicos del evento (métricas de CPU/RAM/ancho de banda, identificador de Saga, elección de coordinador o detalle de fallo)."
     }
   }
 }
