@@ -1,0 +1,100 @@
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12666, nodo=3) tipo=METRIC_REPORT event_id=575c7b3a | L_coord=12677 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=11.1% RAM_libre=1726.6MB BW=0.0040Mbps | L_remoto=12666 -> L_coord=12678
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=1.1% RAM_libre=2029.6MB BW=0.0038Mbps | L_remoto=12667 -> L_coord=12679
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12680, 2), ('metrics', 12681, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12680, nodo=2) tipo=METRIC_REPORT event_id=f404e344 | L_coord=12681 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12681, nodo=3) tipo=METRIC_REPORT event_id=ba2bdb63 | L_coord=12682 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=13.2% RAM_libre=1725.4MB BW=0.0040Mbps | L_remoto=12681 -> L_coord=12683
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.6% RAM_libre=2032.9MB BW=0.0041Mbps | L_remoto=12682 -> L_coord=12684
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12685, 2), ('metrics', 12686, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12685, nodo=2) tipo=METRIC_REPORT event_id=f2d87fe2 | L_coord=12686 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12686, nodo=3) tipo=METRIC_REPORT event_id=66c913fe | L_coord=12687 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=11.0% RAM_libre=1726.9MB BW=0.0042Mbps | L_remoto=12686 -> L_coord=12688
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=11.6% RAM_libre=2033.0MB BW=0.0040Mbps | L_remoto=12687 -> L_coord=12689
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12690, 2), ('metrics', 12691, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12690, nodo=2) tipo=METRIC_REPORT event_id=2a0ab243 | L_coord=12691 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12691, nodo=3) tipo=METRIC_REPORT event_id=922d2446 | L_coord=12692 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=11.8% RAM_libre=1726.7MB BW=0.0041Mbps | L_remoto=12691 -> L_coord=12693
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=2.1% RAM_libre=2032.8MB BW=0.0042Mbps | L_remoto=12692 -> L_coord=12694
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12695, 2), ('metrics', 12696, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12695, nodo=2) tipo=METRIC_REPORT event_id=f92b5116 | L_coord=12696 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12696, nodo=3) tipo=METRIC_REPORT event_id=01616c87 | L_coord=12697 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=19.8% RAM_libre=1726.2MB BW=0.0041Mbps | L_remoto=12696 -> L_coord=12698
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=10.0% RAM_libre=2032.8MB BW=0.0044Mbps | L_remoto=12697 -> L_coord=12699
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12700, 2), ('metrics', 12701, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12700, nodo=2) tipo=METRIC_REPORT event_id=60872a2c | L_coord=12701 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12701, nodo=3) tipo=METRIC_REPORT event_id=c59c10f5 | L_coord=12702 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=16.9% RAM_libre=1726.0MB BW=0.0045Mbps | L_remoto=12701 -> L_coord=12703
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.4% RAM_libre=2032.8MB BW=0.0041Mbps | L_remoto=12702 -> L_coord=12704
+pf-coordinator  | [BULLY-STEPDOWN] Nodo 1 cede liderazgo a Nodo 4 (100.72.188.70:50051)
+pf-coordinator  | [LAMPORT-VENTANA] Lote recibido (2 eventos) en orden de llegada: [('metrics', 12705, 2), ('metrics', 12706, 3)]
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12705, nodo=2) tipo=METRIC_REPORT event_id=6b97f986 | L_coord=12706 -> ACK enviado
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12706, nodo=3) tipo=METRIC_REPORT event_id=67d272dc | L_coord=12707 -> ACK enviado
+pf-coordinator  | [BROKER-CONSUMER] Nodo 1 dejó de ser líder; cerrando consumidor RabbitMQ.
+pf-coordinator  | [BULLY-TIMEOUT] Sin heartbeat del líder Nodo 4 (100.72.188.70:50051) durante 6.1s -> disparando elección.
+pf-coordinator  | [BULLY-ELECCION] Nodo 1 inicia elección (motivo=timeout_lider) | pares_mayores=[4] | L=12777
+pf-coordinator  | [BULLY-SIN-RESPUESTA] Nodo 4 (100.72.188.70:50051) no respondió a elección (_InactiveRpcError).
+pf-coordinator  | ========================================================================
+pf-coordinator  | [BULLY-VICTORIA] Nodo 1 (100.124.175.89:50051) asume como COORDINADOR LÍDER | L=12779
+pf-coordinator  | ========================================================================
+pf-coordinator  | [SAGA-BROKER] Evento 'COORDINATOR_ELECTED' publicado en 'failover' | par=(L=12780, nodo=1) event_id=53e9da16
+pf-coordinator  | [BROKER-CONSUMER] Líder Nodo 1 conectado a RabbitMQ en 100.97.229.3:5672. Escuchando colas: ['metrics', 'allocations', 'failover']
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=14.3% RAM_libre=1721.6MB BW=0.0040Mbps | L_remoto=12776 -> L_coord=12781
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=5.3% RAM_libre=2023.3MB BW=0.0042Mbps | L_remoto=12772 -> L_coord=12782
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12784, nodo=3) tipo=METRIC_REPORT event_id=9dbf0bb6 | L_coord=12785 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=11.4% RAM_libre=1721.7MB BW=0.0030Mbps | L_remoto=12784 -> L_coord=12786
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=3.2% RAM_libre=2023.4MB BW=0.0034Mbps | L_remoto=12785 -> L_coord=12787
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12789, nodo=3) tipo=METRIC_REPORT event_id=f54ca375 | L_coord=12790 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=16.3% RAM_libre=1721.4MB BW=0.0043Mbps | L_remoto=12789 -> L_coord=12791
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=6.5% RAM_libre=2023.5MB BW=0.0042Mbps | L_remoto=12790 -> L_coord=12792
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12794, nodo=3) tipo=METRIC_REPORT event_id=0f70bfab | L_coord=12795 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=14.6% RAM_libre=1721.1MB BW=0.0043Mbps | L_remoto=12794 -> L_coord=12796
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=7.8% RAM_libre=2023.5MB BW=0.0042Mbps | L_remoto=12795 -> L_coord=12797
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12799, nodo=3) tipo=METRIC_REPORT event_id=72b62b9f | L_coord=12800 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=20.5% RAM_libre=1720.8MB BW=0.0041Mbps | L_remoto=12799 -> L_coord=12801
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.4% RAM_libre=2023.5MB BW=0.0043Mbps | L_remoto=12800 -> L_coord=12802
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12804, nodo=3) tipo=METRIC_REPORT event_id=1d903eb5 | L_coord=12805 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=18.5% RAM_libre=1720.8MB BW=0.0041Mbps | L_remoto=12804 -> L_coord=12806
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.2% RAM_libre=2023.6MB BW=0.0040Mbps | L_remoto=12805 -> L_coord=12807
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12809, nodo=3) tipo=METRIC_REPORT event_id=e40fab61 | L_coord=12810 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=21.1% RAM_libre=1720.8MB BW=0.0039Mbps | L_remoto=12809 -> L_coord=12811
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.4% RAM_libre=2023.6MB BW=0.0042Mbps | L_remoto=12810 -> L_coord=12812
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12814, nodo=3) tipo=METRIC_REPORT event_id=33ae942c | L_coord=12815 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=17.4% RAM_libre=1720.3MB BW=0.0043Mbps | L_remoto=12814 -> L_coord=12816
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=4.4% RAM_libre=2023.7MB BW=0.0042Mbps | L_remoto=12815 -> L_coord=12817
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12819, nodo=3) tipo=METRIC_REPORT event_id=582975db | L_coord=12820 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=15.4% RAM_libre=1719.6MB BW=0.0039Mbps | L_remoto=12819 -> L_coord=12821
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=6.8% RAM_libre=2023.2MB BW=0.0040Mbps | L_remoto=12820 -> L_coord=12822
+pf-coordinator  | [LAMPORT-PROCESADO] cola=metrics par=(L=12824, nodo=3) tipo=METRIC_REPORT event_id=77214d17 | L_coord=12825 -> ACK enviado
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 2 (nodo2) | CPU=13.3% RAM_libre=1718.9MB BW=0.0041Mbps | L_remoto=12824 -> L_coord=12826
+pf-coordinator  | [gRPC-METRICS] Recibido de Nodo 3 (nodo3) | CPU=14.8% RAM_libre=2022.3MB BW=0.0041Mbps | L_remoto=12825 -> L_coord=12827
+pf-coordinator  | [BULLY-STEPDOWN] Recibido VICTORY de Nodo 4; Nodo 1 pasa a RESPALDO.
+pf-coordinator  | [BROKER-CONSUMER] Nodo 1 dejó de ser líder; cerrando consumidor RabbitMQ.
+pf-coordinator  | [BULLY-TIMEOUT] Sin heartbeat del líder Nodo 4 (100.72.188.70:50051) durante 7.8s -> disparando elección.
+pf-coordinator  | [BULLY-ELECCION] Nodo 1 inicia elección (motivo=timeout_lider) | pares_mayores=[4] | L=14511
+pf-coordinator  | [BULLY-SIN-RESPUESTA] Nodo 4 (100.72.188.70:50051) no respondió a elección (_InactiveRpcError).
+pf-coordinator  | ========================================================================
+pf-coordinator  | [BULLY-VICTORIA] Nodo 1 (100.124.175.89:50051) asume como COORDINADOR LÍDER | L=14513
+pf-coordinator  | ========================================================================
+pf-coordinator  | [SAGA-BROKER-WARN] No se pudo publicar 'COORDINATOR_ELECTED' en 'failover': 
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 1s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 2s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 4s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 8s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...
+pf-coordinator  | [BROKER-REINTENTO] Conexión perdida con RabbitMQ (). Reintentando en 16s...

@@ -1,0 +1,17 @@
+[
+  {
+    "name": "100.124.175.89:27017",
+    "state": "SECONDARY",
+    "health": 1
+  },
+  {
+    "name": "100.98.174.25:27017",
+    "state": "(not reachable/healthy)",
+    "health": 0
+  },
+  {
+    "name": "100.72.188.70:27017",
+    "state": "(not reachable/healthy)",
+    "health": 0
+  }
+]
